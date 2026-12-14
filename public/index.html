@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petronet LNG | Budget Dashboard</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">P</div><div><strong>PETRONET LNG</strong><small>Budget Control</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active"><span>▦</span> Dashboard</button>
+    <div class="side-bottom"><div class="user-avatar">AD</div><div><b>Admin</b><small>Budget Management</small></div><span class="online"></span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">BUDGET MANAGEMENT / REPORTS</div><h1>Budget Dashboard</h1></div>
+      <div class="top-actions"><span class="live"><i></i> Consolidated view</span><label class="fy-label">Financial Year<select id="fySelect"></select></label></div>
+    </header>
+    <section class="intro-row">
+      <div><h2>Budget overview</h2><p>Location-wise OPEX and CAPEX budget performance</p></div>
+      <div class="segmented" role="tablist"><button class="active" data-view="all">All budgets</button><button data-view="opex">OPEX</button><button data-view="capex">CAPEX</button></div>
+    </section>
+    <section class="kpis" id="kpis"></section>
+    <section class="panel drill-panel" id="drillPanel" hidden>
+      <div class="panel-head">
+        <div><div class="eyebrow">DRILL-DOWN VIEW</div><h3 id="drillTitle">Location details</h3><p id="drillSubtitle">Detailed budget breakup for selected location</p></div>
+        <button class="back-button" id="clearDrill">← Back to all locations</button>
+      </div>
+      <div class="drill-kpis" id="drillKpis"></div>
+      <div class="table-scroll"><table id="drillTable"></table></div>
+    </section>
+    <section class="grid-two">
+      <article class="panel">
+        <div class="panel-head"><div><h3>OPEX budget distribution</h3><p>Proposed budget by location · FY <span class="fyText">2027-28</span></p></div><span class="pill blue">OPEX</span></div>
+        <div class="chart-layout"><div class="donut-wrap"><canvas id="opexDonut" width="230" height="230"></canvas><div class="donut-center"><b id="opexSum">45</b><small>Total budget</small></div></div><div class="legend" id="opexLegend"></div></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h3>CAPEX budget distribution</h3><p>Proposed budget by location · FY <span class="fyText">2027-28</span></p></div><span class="pill violet">CAPEX</span></div>
+        <div class="chart-layout"><div class="donut-wrap"><canvas id="capexDonut" width="230" height="230"></canvas><div class="donut-center"><b id="capexSum">86</b><small>Total budget</small></div></div><div class="legend" id="capexLegend"></div></div>
+      </article>
+    </section>
+    <section class="panel performance">
+      <div class="panel-head wrap-head"><div><h3>Proposed budget vs quarterly budget vs actual</h3><p>Location-wise comparison · <span class="fyText">2027-28</span> proposed against FY 2026-27 performance</p></div><div class="quarter-pills" id="quarterPills"><button class="selected" data-quarter="all">All quarters</button><button data-quarter="Q1">Q1</button><button data-quarter="Q2">Q2</button><button data-quarter="Q3">Q3</button><button data-quarter="Q4">Q4</button></div></div>
+      <div class="chart-legend"><span><i class="dot d1"></i> Proposed</span><span><i class="dot d2"></i> Previous budget</span><span><i class="dot d3"></i> Quarterly / expected</span><span><i class="dot d4"></i> Total actual</span></div>
+      <div class="bar-chart" id="comparisonChart"></div>
+    </section>
+    <section class="grid-two lower-grid">
+      <article class="panel">
+        <div class="panel-head"><div><h3>Budget movement</h3><p>Proposed FY <span class="fyText">2027-28</span> vs budget FY 2026-27</p></div><span class="pill blue">Variance</span></div>
+        <div class="table-scroll"><table id="budgetVariance"></table></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h3>Actual vs previous budget</h3><p>FY 2026-27 expenditure comparison</p></div><span class="pill violet">Actuals</span></div>
+        <div class="table-scroll"><table id="actualVariance"></table></div>
+      </article>
+    </section>
+    <footer>Petronet LNG · Budget Planning &amp; Consolidation</footer>
+  </main>
+</div>
+<script src="/data.js"></script><script src="/app.js"></script>
+</body></html>

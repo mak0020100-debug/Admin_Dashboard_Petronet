@@ -1,0 +1,10 @@
+{
+  "name": "petronet-budget-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Petronet LNG budget dashboard prototype",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
